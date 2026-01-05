@@ -111,8 +111,6 @@ class EvalRunner:
             player_name=player.name,
         )
 
-        await player.on_game_start(seed)
-
         try:
             while not game.is_game_over():
                 state = game.get_state()
@@ -205,8 +203,6 @@ class EvalRunner:
 
         except Exception as e:
             record.error = f"Unexpected error: {str(e)}"
-
-        await player.on_game_end(record.final_score or 0)
 
         return record
 

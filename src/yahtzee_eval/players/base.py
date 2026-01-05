@@ -44,11 +44,3 @@ class Player(ABC):
             by returning a ScoreDecision.
         """
         ...
-
-    async def on_game_start(self, game_seed: int) -> None:
-        """Called when a new game starts. Override for setup logic."""
-        pass
-
-    async def on_game_end(self, final_score: int) -> None:
-        """Called when a game ends. Override for cleanup logic."""
-        pass

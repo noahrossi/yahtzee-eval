@@ -2,7 +2,6 @@
 
 import random
 from dataclasses import dataclass, field
-from typing import Generator
 
 from .types import (
     Category,
@@ -184,22 +183,3 @@ class YahtzeeGame:
             "can_reroll": self.state.turn_state.can_reroll(),
             "available_categories": self.state.scorecard.available_categories(),
         }
-
-
-def play_game_with_player(
-    game: YahtzeeGame,
-    player: "Player",  # Forward reference to avoid circular import
-) -> Generator[tuple[GameState, KeepDecision | ScoreDecision], None, int]:
-    """Generator that plays a game, yielding state and decisions.
-
-    This allows external code to observe all decisions made during the game.
-
-    Yields:
-        Tuples of (state_before_decision, decision_made)
-
-    Returns:
-        Final score
-    """
-    # This function would be used by the eval runner
-    # Implementation will be in the eval module to avoid circular imports
-    raise NotImplementedError("Use EvalRunner.play_game instead")
