@@ -1,7 +1,6 @@
 import random
 
 from yahtzee_eval.game.types import (
-    Category,
     GameState,
     KeepDecision,
     ScoreDecision,

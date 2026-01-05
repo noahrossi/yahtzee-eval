@@ -2,7 +2,6 @@
 
 from dataclasses import dataclass, field
 from enum import Enum
-from typing import Literal
 
 
 class Category(str, Enum):
@@ -208,11 +207,10 @@ class GameState:
             "turn_number": self.turn_number,
             "roll_number": self.turn_state.roll_number,
             "current_dice": list(self.turn_state.current_dice.values),
-            "available_categories": [c.value for c in self.scorecard.available_categories()],
-            "scorecard": {
-                cat.value: self.scorecard.get_score(cat)
-                for cat in Category
-            },
+            "available_categories": [
+                c.value for c in self.scorecard.available_categories()
+            ],
+            "scorecard": {cat.value: self.scorecard.get_score(cat) for cat in Category},
             "current_score": self.scorecard.grand_total(),
             "upper_section_total": self.scorecard.upper_section_total(),
             "upper_bonus_achieved": self.scorecard.upper_section_bonus() > 0,

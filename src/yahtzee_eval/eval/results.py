@@ -40,8 +40,7 @@ class EvalResults:
             EvalResults instance with computed metrics
         """
         metrics = {
-            player: compute_metrics(records)
-            for player, records in results.items()
+            player: compute_metrics(records) for player, records in results.items()
         }
 
         return cls(

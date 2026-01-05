@@ -6,11 +6,9 @@ from typing import Any
 
 from yahtzee_eval.game.engine import MoveValidationError, YahtzeeGame
 from yahtzee_eval.game.types import (
-    GameState,
     KeepDecision,
-    ScoreDecision,
 )
-from yahtzee_eval.players.base import Player, PlayerResponse
+from yahtzee_eval.players.base import Player
 from yahtzee_eval.players.llm import LLMValidationError
 
 
@@ -89,7 +87,9 @@ class EvalRunner:
         self.config = config
 
     async def play_single_game(
-        self, player: Player, game_index: int,
+        self,
+        player: Player,
+        game_index: int,
         turn_callback: Any | None = None,
     ) -> GameRecord:
         """Play a single game and record all moves.
@@ -155,7 +155,9 @@ class EvalRunner:
                     available_categories=[
                         c.value for c in state.scorecard.available_categories()
                     ],
-                    decision_type="keep" if isinstance(decision, KeepDecision) else "score",
+                    decision_type="keep"
+                    if isinstance(decision, KeepDecision)
+                    else "score",
                     decision=(
                         {"keep": list(decision.keep)}
                         if isinstance(decision, KeepDecision)
@@ -262,6 +264,7 @@ class EvalRunner:
         results = {}
 
         for player in players:
+
             async def player_progress(completed: int, total: int) -> None:
                 if progress_callback:
                     await progress_callback(player.name, completed, total)

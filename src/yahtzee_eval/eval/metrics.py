@@ -172,7 +172,7 @@ def compute_metrics(records: list[GameRecord]) -> EvalMetrics:
 
 
 def compare_players(
-    results: dict[str, list[GameRecord]]
+    results: dict[str, list[GameRecord]],
 ) -> list[tuple[str, EvalMetrics]]:
     """Compute and rank metrics for multiple players.
 

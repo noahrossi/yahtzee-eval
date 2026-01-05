@@ -7,7 +7,13 @@ from pathlib import Path
 import click
 from rich.console import Console
 from rich.panel import Panel
-from rich.progress import Progress, SpinnerColumn, TextColumn, BarColumn, TaskProgressColumn
+from rich.progress import (
+    Progress,
+    SpinnerColumn,
+    TextColumn,
+    BarColumn,
+    TaskProgressColumn,
+)
 from rich.table import Table
 
 from yahtzee_eval.eval import EvalConfig, EvalResults, EvalRunner, compare_players
@@ -205,28 +211,29 @@ def leaderboard(results_dir: str) -> None:
             continue
 
         # Weighted average by games completed
-        weighted_score = sum(
-            m.final_score_mean * m.games_completed for m in metrics_list
-        ) / total_games
+        weighted_score = (
+            sum(m.final_score_mean * m.games_completed for m in metrics_list)
+            / total_games
+        )
 
         total_attempts = sum(m.num_games for m in metrics_list)
         completion = total_games / total_attempts if total_attempts > 0 else 0
 
-        total_moves = sum(
-            m.num_games * 13 * 3 for m in metrics_list
-        )  # Approximate
+        total_moves = sum(m.num_games * 13 * 3 for m in metrics_list)  # Approximate
         total_errors = sum(
             int(m.invalid_move_rate * m.num_games * 13 * 3) for m in metrics_list
         )
         error_rate = total_errors / total_moves if total_moves > 0 else 0
 
-        aggregated.append({
-            "player": player,
-            "avg_score": weighted_score,
-            "games": total_games,
-            "completion": completion,
-            "error_rate": error_rate,
-        })
+        aggregated.append(
+            {
+                "player": player,
+                "avg_score": weighted_score,
+                "games": total_games,
+                "completion": completion,
+                "error_rate": error_rate,
+            }
+        )
 
     # Sort by average score
     aggregated.sort(key=lambda x: x["avg_score"], reverse=True)

@@ -8,7 +8,9 @@ from yahtzee_eval.game.types import GameState
 
 # Set up Jinja environment
 TEMPLATES_DIR = Path(__file__).parent / "templates"
-_env = Environment(loader=FileSystemLoader(TEMPLATES_DIR), trim_blocks=True, lstrip_blocks=True)
+_env = Environment(
+    loader=FileSystemLoader(TEMPLATES_DIR), trim_blocks=True, lstrip_blocks=True
+)
 
 # Load system prompt from markdown file
 SYSTEM_PROMPT = (TEMPLATES_DIR / "system.md").read_text()
@@ -17,7 +19,9 @@ SYSTEM_PROMPT = (TEMPLATES_DIR / "system.md").read_text()
 _move_template = _env.get_template("move.md.jinja")
 
 
-def build_move_prompt(state: GameState, can_reroll: bool, error_feedback: str | None = None) -> str:
+def build_move_prompt(
+    state: GameState, can_reroll: bool, error_feedback: str | None = None
+) -> str:
     """Build the prompt for a single move decision.
 
     Args:
