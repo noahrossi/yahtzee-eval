@@ -1,12 +1,12 @@
 """Results serialization and loading."""
 
 import json
-from dataclasses import asdict, dataclass, field
+from dataclasses import dataclass, field
 from datetime import datetime
 from pathlib import Path
 
 from .metrics import EvalMetrics, compute_metrics
-from .runner import GameRecord, MoveRecord
+from .runner import GameRecord
 
 
 @dataclass
@@ -72,7 +72,7 @@ class EvalResults:
                 for player, metrics in self.player_metrics.items()
             },
             "games": {
-                player: [_game_record_to_dict(r) for r in records]
+                player: [r.to_dict() for r in records]
                 for player, records in self.player_results.items()
             },
         }
@@ -98,7 +98,7 @@ class EvalResults:
         # Reconstruct game records
         player_results = {}
         for player, games in data.get("games", {}).items():
-            player_results[player] = [_dict_to_game_record(g) for g in games]
+            player_results[player] = [GameRecord.from_dict(g) for g in games]
 
         # Reconstruct metrics
         player_metrics = {}
@@ -112,39 +112,3 @@ class EvalResults:
             player_results=player_results,
             player_metrics=player_metrics,
         )
-
-
-def _game_record_to_dict(record: GameRecord) -> dict:
-    """Convert a GameRecord to a dictionary."""
-    return {
-        "game_index": record.game_index,
-        "seed": record.seed,
-        "player_name": record.player_name,
-        "moves": [asdict(m) for m in record.moves],
-        "final_score": record.final_score,
-        "completed": record.completed,
-        "error": record.error,
-        "total_tokens": record.total_tokens,
-        "total_time_ms": record.total_time_ms,
-        "total_retries": record.total_retries,
-        "invalid_move_count": record.invalid_move_count,
-    }
-
-
-def _dict_to_game_record(data: dict) -> GameRecord:
-    """Convert a dictionary back to a GameRecord."""
-    moves = [MoveRecord(**m) for m in data.get("moves", [])]
-
-    return GameRecord(
-        game_index=data["game_index"],
-        seed=data["seed"],
-        player_name=data["player_name"],
-        moves=moves,
-        final_score=data.get("final_score"),
-        completed=data.get("completed", False),
-        error=data.get("error"),
-        total_tokens=data.get("total_tokens", 0),
-        total_time_ms=data.get("total_time_ms", 0.0),
-        total_retries=data.get("total_retries", 0),
-        invalid_move_count=data.get("invalid_move_count", 0),
-    )

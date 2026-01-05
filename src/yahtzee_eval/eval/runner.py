@@ -1,7 +1,7 @@
 """Evaluation runner with async parallelism."""
 
 import asyncio
-from dataclasses import dataclass, field
+from dataclasses import asdict, dataclass, field
 from typing import Any
 
 from yahtzee_eval.game.engine import MoveValidationError, YahtzeeGame
@@ -49,6 +49,28 @@ class GameRecord:
     total_time_ms: float = 0.0
     total_retries: int = 0
     invalid_move_count: int = 0
+
+    def to_dict(self) -> dict:
+        """Convert this GameRecord to a dictionary."""
+        return asdict(self)
+
+    @classmethod
+    def from_dict(cls, data: dict) -> "GameRecord":
+        """Create a GameRecord from a dictionary."""
+        moves = [MoveRecord(**m) for m in data.get("moves", [])]
+        return cls(
+            game_index=data["game_index"],
+            seed=data["seed"],
+            player_name=data["player_name"],
+            moves=moves,
+            final_score=data.get("final_score"),
+            completed=data.get("completed", False),
+            error=data.get("error"),
+            total_tokens=data.get("total_tokens", 0),
+            total_time_ms=data.get("total_time_ms", 0.0),
+            total_retries=data.get("total_retries", 0),
+            invalid_move_count=data.get("invalid_move_count", 0),
+        )
 
 
 @dataclass
