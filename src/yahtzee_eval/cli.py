@@ -63,6 +63,26 @@ def cli() -> None:
     default=5,
     help="Maximum concurrent games",
 )
+@click.option(
+    "--temperature",
+    default=0.0,
+    help="LLM temperature (default: 0.0)",
+)
+@click.option(
+    "--timeout",
+    default=30.0,
+    help="LLM request timeout in seconds (default: 30.0)",
+)
+@click.option(
+    "--max-retries",
+    default=2,
+    help="Maximum retries for invalid LLM responses (default: 2)",
+)
+@click.option(
+    "--base-url",
+    default="https://openrouter.ai/api/v1",
+    help="LLM API base URL (default: OpenRouter)",
+)
 def run(
     models: str,
     games: int,
@@ -70,6 +90,10 @@ def run(
     output: str | None,
     include_random: bool,
     max_concurrent: int,
+    temperature: float,
+    timeout: float,
+    max_retries: int,
+    base_url: str,
 ) -> None:
     """Run evaluation on specified models."""
     # Generate unique run ID if no output specified
@@ -109,7 +133,13 @@ def run(
 
         for model in model_list:
             try:
-                llm_config = LLMConfig(model=model)
+                llm_config = LLMConfig(
+                    model=model,
+                    base_url=base_url,
+                    max_retries=max_retries,
+                    temperature=temperature,
+                    timeout=timeout,
+                )
                 players.append(LLMPlayer(llm_config))
             except ValueError as e:
                 console.print(f"[red]Error creating player for {model}: {e}[/red]")
