@@ -1,0 +1,35 @@
+## Current Game State
+
+Turn: {{ turn_number }}/13
+Roll: {{ roll_number }}/3
+Dice: {{ current_dice }}
+
+Available categories: {{ available_categories }}
+Current total score: {{ current_score }}
+
+Upper section total: {{ upper_section_total }}/63 (need 63 for 35-point bonus)
+{% if upper_bonus_achieved %}
+✓ Upper section bonus achieved!
+{% endif %}
+
+Scorecard:
+{% for cat, score in scorecard.items() %}
+{% if score is not none %}
+  {{ cat }}: {{ score }}
+{% endif %}
+{% endfor %}
+
+{% if can_reroll %}
+You may either reroll some dice OR score now.
+To reroll: {"action": "keep", "keep": [true/false for each die]}
+To score: {"action": "score", "category": "category_name"}
+{% else %}
+This is your final roll. You must score in a category.
+Respond with: {"action": "score", "category": "category_name"}
+{% endif %}
+{% if error_feedback %}
+
+## Previous Error
+Your previous response was invalid: {{ error_feedback }}
+Please provide a valid response.
+{% endif %}
